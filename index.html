@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>收費決策研究室｜軟體買斷 × 雙軌 × 訂閱財務診斷平台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#work" class="skip">跳到分析內容</a>
+<aside id="rail">
+  <a class="brand" href="#overview"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#075953"/><path d="M9 26V17M16 26V12M23 26V8" stroke="white" stroke-linecap="round" stroke-width="3.1"/><path d="M23 26V18" stroke="#f4c977" stroke-linecap="round" stroke-width="3.1"/></svg><span>收費決策研究室<small>買斷 × 雙軌 × 訂閱</small></span></a>
+  <nav aria-label="分析工具" id="nav"></nav>
+  <div class="railEnd"><button data-act="assistant" class="help"><span class="askIcon">?</span> 智慧助教與解說</button><div id="mode"></div></div>
+</aside>
+<main id="work" tabindex="-1">
+  <header class="crumbs"><div class="crumbWrap"><span id="crumb"></span><span id="modeTop" class="modePill"></span></div><div class="actions"><button class="quiet" data-act="reset">重設本頁</button><button class="quiet" data-act="print">列印報告</button><button class="accent" data-act="assistant">智慧助教</button></div></header>
+  <div id="main"></div>
+  <footer><span>財務管理期末報告｜陳緯鴻・吳金洋・陳彥廷・翁睿宏・李緯宸</span><span>點選有底線的數字看推導算式，反白任意文字或百分比可呼叫智慧助教解讀。</span></footer>
+</main>
+<button id="selected" hidden>問助教解讀</button>
+<div id="aiBackdrop" class="ai-backdrop" hidden></div>
+<aside id="aiPanel" class="ai-panel" hidden aria-label="智慧助教與數字解說">
+  <header class="ai-head">
+    <div class="ai-head-title"><strong>智慧助教與數字解說</strong><span id="aiPageBadge" class="tag dark"></span></div>
+    <div class="ai-head-actions">
+      <button type="button" class="quiet ai-sm-btn" id="aiClearChat">清空對話</button>
+      <button type="button" class="close" id="aiClose" aria-label="關閉助教面板">×</button>
+    </div>
+  </header>
+  <div class="ai-keybar">
+    <div class="line">
+      <span id="aiModeBadge" class="ai-mode-badge">本機確定性公式引擎就緒（可選填 Gemini 金鑰）</span>
+      <button type="button" class="ai-link-btn" id="aiToggleKey">API 金鑰設定 ▾</button>
+    </div>
+    <div id="aiKeyPanel" class="ai-key-panel" hidden>
+      <div class="ai-key-row">
+        <input id="aiKeyInput" type="password" placeholder="貼上 Google Gemini API 金鑰（可重複對話）" autocomplete="off" spellcheck="false" maxlength="240">
+        <button type="button" class="chip" id="aiToggleKeyVis">顯示</button>
+      </div>
+      <label class="ai-remember"><input type="checkbox" id="aiRememberKey">記住在此裝置（未勾選則僅存於本次分頁記憶體）</label>
+      <div class="choices" style="margin-top:8px">
+        <button type="button" class="accent ai-sm-btn" id="aiSaveKey">套用金鑰</button>
+        <button type="button" class="outline ai-sm-btn" id="aiClearKey">解除金鑰</button>
+      </div>
+      <p class="micro">金鑰僅放於 HTTP Header 送往 Google，不會寫入設定檔或 CSV。關閉面板或切換分頁會保留本次對話與金鑰。</p>
+      <details id="aiPayloadPreview" class="ai-preview"><summary>查看會送出的畫面摘要（不含匯入檔完整明細）</summary><pre id="aiPayloadJson"></pre></details>
+    </div>
+  </div>
+  <div id="aiLocalTopics" class="ai-topics" aria-label="本頁可核對指標"></div>
+  <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+  <div class="ai-foot">
+    <div id="aiQuickPrompts" class="ai-quick"></div>
+    <div id="aiQuoteChip" class="ai-quote-chip" hidden>
+      <span id="aiQuoteText"></span>
+      <button type="button" id="aiClearQuote" aria-label="移除引用">×</button>
+    </div>
+    <div class="ai-compose">
+      <textarea id="aiInput" rows="2" maxlength="1200" placeholder="想問哪裡不懂？可試問「為什麼迫切剛需才有定價權？」或「如果只漲到 2,500 元呢？」"></textarea>
+      <button type="button" class="accent" id="aiSend">送出</button>
+    </div>
+  </div>
+</aside>
+<dialog id="drawer" aria-labelledby="dtitle">
+  <header><strong id="dtitle">數字解說</strong><button data-act="close" aria-label="關閉說明" class="close">×</button></header>
+  <div id="detail"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<noscript>請使用支援 JavaScript 的瀏覽器開啟本頁。</noscript>
+<script src="engine.js"></script>
+<script src="files.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+<script src="reports.js"></script>
+<script src="assistant.js"></script>
+<script src="decision.js"></script>
+<script src="start.js"></script>
+</body>
+</html>
